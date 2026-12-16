@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тест: мой стиль руководства</title>
+<style>
+  :root{
+    --teal:#00504E; --teal2:#00635F; --orange:#EE4923;
+    --ink:#00313C; --grey:#64717B; --lgrey:#E9EDEC;
+    --pale:#F2F5F5; --white:#fff;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0;}
+  body{
+    font-family:'Geologica',Calibri,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    color:var(--ink); background:var(--pale); line-height:1.45;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:680px; margin:0 auto; min-height:100vh; display:flex; flex-direction:column;}
+  .bar{height:6px; background:linear-gradient(90deg,var(--teal),var(--teal2));}
+  header{background:var(--teal); color:#fff; padding:22px 20px 26px;}
+  header .kick{color:var(--orange); font-weight:700; letter-spacing:.06em; text-transform:uppercase; font-size:12px;}
+  header h1{margin:8px 0 6px; font-size:24px; line-height:1.15; font-weight:700;}
+  header p{margin:0; color:#BFD6D5; font-size:14px;}
+  main{flex:1; padding:20px;}
+  .card{background:#fff; border-radius:14px; padding:18px; box-shadow:0 1px 3px rgba(0,49,60,.08); margin-bottom:16px;}
+  .intro h2{font-size:18px; margin:0 0 8px; color:var(--teal);}
+  .intro p{margin:0 0 10px; font-size:14.5px; color:var(--ink);}
+  .note{background:var(--pale); border-left:4px solid var(--orange); padding:10px 12px; border-radius:8px; font-size:13px; color:var(--grey);}
+  .btn{display:inline-block; width:100%; border:0; cursor:pointer; font-family:inherit;
+    background:var(--orange); color:#fff; font-weight:700; font-size:16px;
+    padding:14px 18px; border-radius:12px; transition:transform .05s ease, opacity .2s;}
+  .btn:active{transform:scale(.99);}
+  .btn:disabled{background:#C9D2D0; cursor:not-allowed;}
+  .btn.ghost{background:#fff; color:var(--teal); border:1.5px solid var(--teal);}
+  .prog{display:flex; align-items:center; gap:12px; margin-bottom:14px;}
+  .prog .track{flex:1; height:8px; background:var(--lgrey); border-radius:6px; overflow:hidden;}
+  .prog .fill{height:100%; background:var(--teal); width:0; transition:width .25s ease;}
+  .prog .num{font-size:13px; color:var(--grey); font-weight:700; white-space:nowrap;}
+  .qtext{font-size:17px; font-weight:600; margin:2px 0 14px; color:var(--ink);}
+  .qtag{font-size:12px; color:var(--orange); font-weight:700; text-transform:uppercase; letter-spacing:.05em;}
+  .opt{display:block; width:100%; text-align:left; background:#fff; border:1.5px solid var(--lgrey);
+    border-radius:12px; padding:13px 14px; margin-bottom:10px; font-family:inherit; font-size:14.5px;
+    color:var(--ink); cursor:pointer; transition:border-color .12s, background .12s;}
+  .opt:hover{border-color:var(--teal2);}
+  .opt.sel{border-color:var(--teal); background:#EAF2F1;}
+  .nav{display:flex; gap:10px; margin-top:6px;}
+  .nav .btn{width:auto; flex:1; padding:12px;}
+  .nav .back{flex:0 0 auto; background:#fff; color:var(--grey); border:1.5px solid var(--lgrey);}
+  .stylebox{background:var(--teal); color:#fff; border-radius:14px; padding:18px; margin-bottom:16px;}
+  .stylebox .lbl{color:var(--orange); font-weight:700; font-size:12px; text-transform:uppercase; letter-spacing:.06em;}
+  .stylebox h2{margin:6px 0 8px; font-size:23px; line-height:1.1;}
+  .stylebox p{margin:0; color:#CFE0DF; font-size:14px;}
+  .bars{margin:6px 0 4px;}
+  .brow{display:flex; align-items:center; gap:10px; margin-bottom:9px;}
+  .brow .nm{width:128px; font-size:12.5px; color:var(--ink); flex:none;}
+  .brow .tr{flex:1; height:18px; background:var(--lgrey); border-radius:9px; overflow:hidden;}
+  .brow .fl{height:100%; border-radius:9px; background:var(--teal); width:0; transition:width .6s ease;}
+  .brow.top .fl{background:var(--orange);}
+  .brow .pc{width:30px; text-align:right; font-size:12.5px; font-weight:700; color:var(--grey); flex:none;}
+  .sec{font-size:13px; color:var(--orange); font-weight:700; text-transform:uppercase; letter-spacing:.05em; margin:18px 0 8px;}
+  .blk{font-size:14.5px; color:var(--ink); margin:0 0 12px;}
+  .blk b{color:var(--teal);}
+  ul.tips{margin:0; padding-left:18px;} ul.tips li{margin-bottom:7px; font-size:14px;}
+  .disclaimer{font-size:12px; color:var(--grey); margin-top:14px; line-height:1.4;}
+  .actions{display:flex; gap:10px; margin-top:8px;}
+  .actions .btn{padding:12px;}
+  .hidden{display:none;}
+  footer{text-align:center; font-size:11.5px; color:var(--grey); padding:14px 20px 22px;}
+  /* analytics */
+  .gauge{display:flex; gap:12px; margin:4px 0 6px;}
+  .gcell{flex:1; background:var(--pale); border-radius:12px; padding:14px 12px; text-align:center;}
+  .gcell .big{font-size:30px; font-weight:700; color:var(--teal); line-height:1;}
+  .gcell .cap{font-size:11.5px; color:var(--grey); margin-top:6px;}
+  .fitbar{height:14px; background:var(--lgrey); border-radius:8px; overflow:hidden; margin:6px 0 4px;}
+  .fitbar>span{display:block; height:100%; background:var(--orange); width:0; transition:width .6s ease;}
+  .fitlbl{display:flex; justify-content:space-between; font-size:11.5px; color:var(--grey);}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:6px;}
+  .chip{font-size:12.5px; padding:6px 11px; border-radius:20px; background:#EAF2F1; color:var(--teal); font-weight:600;}
+  .chip.miss{background:#FBE7E1; color:var(--orange);}
+  /* other styles list */
+  .stlist{display:flex; flex-direction:column; gap:10px;}
+  .stitem{border:1px solid var(--lgrey); border-radius:12px; padding:12px 14px;}
+  .stitem.cur{border-color:var(--teal); background:#EAF2F1;}
+  .stitem .h{display:flex; align-items:center; gap:8px; margin-bottom:4px;}
+  .stitem .dot{width:10px; height:10px; border-radius:50%; background:var(--teal); flex:none;}
+  .stitem.cur .dot{background:var(--orange);}
+  .stitem .nm{font-weight:700; font-size:14.5px; color:var(--ink);}
+  .stitem .tag{font-size:11px; color:var(--orange); font-weight:700; margin-left:auto; text-transform:uppercase;}
+  .stitem p{margin:0; font-size:13px; color:var(--grey);}
+  @media(min-width:600px){ header h1{font-size:28px;} .qtext{font-size:19px;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar"></div>
+  <header>
+    <div class="kick">Диагностика · ситуационное лидерство</div>
+    <h1>Мой стиль руководства<br>в типовых ситуациях</h1>
+    <p>12 ситуаций · 3–5 минут · результат сразу на экране</p>
+  </header>
+  <main>
+    <section id="intro">
+      <div class="card intro">
+        <h2>Как проходить</h2>
+        <p>Выбирайте <b>не тот вариант, который кажется правильным</b>, а тот, который вы скорее всего реально сделаете.</p>
+        <p>Здесь нет хороших и плохих ответов: в каждом варианте есть рациональное зерно. Тест показывает ваш привычный стиль, а не оценку.</p>
+        <div class="note">Результат считается на вашем устройстве и никуда не отправляется.</div>
+      </div>
+      <button class="btn" id="startBtn">Начать тест</button>
+    </section>
+
+    <section id="quiz" class="hidden">
+      <div class="prog">
+        <div class="track"><div class="fill" id="fill"></div></div>
+        <div class="num" id="qnum">1 / 12</div>
+      </div>
+      <div class="card">
+        <div class="qtag" id="qtag">Ситуация 1</div>
+        <div class="qtext" id="qtext"></div>
+        <div id="opts"></div>
+      </div>
+      <div class="nav">
+        <button class="btn back" id="backBtn">Назад</button>
+        <button class="btn" id="nextBtn" disabled>Далее</button>
+      </div>
+    </section>
+
+    <section id="result" class="hidden">
+      <div class="stylebox">
+        <div class="lbl">Ваш преобладающий стиль</div>
+        <h2 id="rStyle"></h2>
+        <p id="rShort"></p>
+      </div>
+
+      <div class="card">
+        <div class="sec" style="margin-top:2px">Профиль по четырём стилям</div>
+        <div class="bars" id="bars"></div>
+        <div class="disclaimer" id="spread"></div>
+      </div>
+
+      <div class="card">
+        <div class="sec" style="margin-top:2px">Справка-аналитика</div>
+        <div class="gauge">
+          <div class="gcell"><div class="big" id="gMatch">–</div><div class="cap">совпадений<br>с ситуацией</div></div>
+          <div class="gcell"><div class="big" id="gFlex">–</div><div class="cap">стиля<br>в арсенале</div></div>
+        </div>
+        <div class="fitlbl"><span>Попадание в ситуацию</span><span id="fitpct"></span></div>
+        <div class="fitbar"><span id="fitfill"></span></div>
+        <p class="blk" id="matchNote"></p>
+        <div class="sec">Стили в вашем арсенале</div>
+        <div class="chips" id="chips"></div>
+        <p class="blk" id="flexNote"></p>
+        <div class="disclaimer">В модели ситуационного лидерства нет одного «правильного» стиля: верен тот, что подходит к готовности сотрудника в конкретной задаче. Поэтому оценивается не угадывание, а диапазон — умение переключать стиль под ситуацию.</div>
+      </div>
+
+      <div class="card">
+        <div class="sec" style="margin-top:2px">Что это значит в работе</div>
+        <p class="blk" id="rMean"></p>
+        <div class="sec">Сильная сторона</div>
+        <p class="blk" id="rPlus"></p>
+        <div class="sec">Где обычно теряется результат</div>
+        <p class="blk" id="rMinus"></p>
+        <div class="sec">Что потренировать</div>
+        <ul class="tips" id="rTips"></ul>
+      </div>
+
+      <div class="actions">
+        <button class="btn ghost" onclick="window.print()">Сохранить / распечатать</button>
+        <button class="btn" id="restartBtn">Пройти заново</button>
+      </div>
+    </section>
+  </main>
+  <footer>Тренинг практических управленческих навыков · филиал ТЭЦ-10</footer>
+</div>
+<script>
+const QUESTIONS = [
+ {q:"Сотрудник впервые выполняет новую для него работу и спрашивает, с чего начать.", best:0,
+  a:["Объясню пошагово и покажу на примере, сам проверю каждый этап.","Объясню, покажу, потом сделаю вместе и разберу, что получилось.","Спрошу, как он сам это видит, и поддержу, пусть пробует.","Скажу разобраться и подойти, если будут вопросы."]},
+ {q:"Срочная задача, срок горит, сотрудник опытнее вас в этом вопросе.", best:3,
+  a:["Скажу чётко, что и к какому часу нужно.","Обозначу задачу и буду на связи, подстрахую.","Обсудим вместе, как лучше сделать.","Поставлю задачу и результат, способ он выберет сам."]},
+ {q:"Сотрудник сделал работу не так, как вы просили, хотя он давно работает и умеет.", best:2,
+  a:["Скажу, что нужно переделать, и укажу, как правильно.","Разберу вместе, где пошло не так, и объясню ещё раз.","Спрошу, как он видит ситуацию, и вместе поищем решение.","Спрошу, что получилось и что дальше, не разбирая деталей."]},
+ {q:"Молодой сотрудник стесняется задавать вопросы и делает молча, часто не так.", best:0,
+  a:["Буду сам регулярно проверять и давать чёткие инструкции.","Договорюсь спрашивать при затруднении, буду объяснять и проверять.","Скажу, что вопросы — это нормально, и поддержу.","Дам задачу, разберётся сам, подойдёт если что."]},
+ {q:"Опытный сотрудник демотивирован, работает через силу.", best:2,
+  a:["Напомню про обязанности и требования.","Поставлю задачу с объяснением смысла и разберём вместе.","Поговорю, выслушаю, вместе поищем, что вернуть интерес.","Не буду вмешиваться, сам разберётся."]},
+ {q:"Вы уехали в командировку, нужно, чтобы работа шла без вас.", best:3,
+  a:["Оставлю подробные письменные инструкции по каждому шагу.","Оставлю план и договорюсь о ежедневной короткой сверке.","Договорюсь быть на связи и поддержу по телефону.","Скажу решать самостоятельно, отчитаться по возвращении."]},
+ {q:"Сотрудник стабильно сдаёт отчёт на день позже срока, каждый раз с новой причиной.", best:1,
+  a:["Скажу жёстко про срок и предупрежу о последствиях.","Разберу, почему не успевает, и договорюсь о промежуточной точке.","Спрошу, что мешает, и вместе подумаем, как наладить.","Сам должен понимать, что срывает работу."]},
+ {q:"Вы даёте сотруднику задачу, он кивает, но по делу видно, что не понял.", best:0,
+  a:["Повторю инструкцию и проверю, повторяет ли он, что понял.","Поясню ещё раз и попрошу рассказать, как он будет делать.","Спрошу, что непонятно, и помогу сформулировать.","Дам время, вникнет по ходу."]},
+ {q:"Команда давно и ровно работает, задачи отработаны.", best:3,
+  a:["Продолжу ставить задачи конкретно и проверять.","Ставлю задачу и остаюсь на связи на всякий случай.","Редко вмешиваюсь, поддерживаю атмосферу.","Передал направление, отвечаю за результат сам руководитель."]},
+ {q:"Сотрудник отказывается брать работу: «раньше делал не я».", best:1,
+  a:["Скажу, что это его обязанность, и потребую выполнить.","Объясню, почему теперь это его работа, и помогу войти.","Выслушаю возражения и вместе найдём, как закрыть.","Отстану и сделаю сам или отдам другому."]},
+ {q:"Срочная задача пришла от двух руководителей на одно и то же время.", best:0,
+  a:["Сам решу приоритет и сообщу обоим.","Обсужу с командой и согласую приоритеты с обоими.","Спрошу у исполнителя, что реалистичнее.","Скажу исполнителю разобраться с приоритетами самому."]},
+ {q:"Нужно срочно закрыть рутинную задачу, объяснять дольше, чем сделать.", best:3,
+  a:["Сделаю сам, это быстрее.","Поручу, но проконтролирую каждый шаг.","Поручу и буду рядом, чтобы поддержать.","Поручу полностью, разберётся."]}
+];
+
+const STYLES = {
+ I:{key:"I", name:"Инструктирующий", short:"Много инструкций, мало стимулирования",
+    when:"Сотрудник задачу не умеет или она для него новая",
+    mean:"Вы задаёте чёткие рамки и берёте контроль на себя. Это надёжно в кризисе и с новичками.",
+    plus:"Надёжность и скорость там, где нужна ясность: кризис, новый сотрудник, жёсткий срок.",
+    minus:"Опытных сотрудников такой стиль прижимает: у них падает инициатива, а обратный канал закрывается — подчинённые перестают говорить правду.",
+    tips:["Чаще задавать вопрос вместо инструкции и выдерживать паузу.",
+          "Делегировать вместе с правом решать, а не только с работой.",
+          "Проверять не каждый шаг, а согласованные контрольные точки."]},
+ N:{key:"N", name:"Наставнический", short:"Много инструкций и много стимулирования",
+    when:"Не умеет, но хочет — нужно учить и держать энтузиазм",
+    mean:"Вы и объясняете, и стимулируете, направление задаёте сами. Хорошо работает там, где человек хочет, но ещё не умеет.",
+    plus:"Люди быстро учатся и не теряют энтузиазм: вы рядом и объясняете смысл.",
+    minus:"На умеющего сотрудника уходит лишнее время — он считывает опеку как недоверие.",
+    tips:["Различать, когда человек уже умеет и ему хватит стимулирования без инструкций.",
+          "Иногда достаточно делегировать и быть на связи по запросу."]},
+ M:{key:"M", name:"Мотивирующий", short:"Мало инструкций, много стимулирования",
+    when:"Умеет, но не уверен или не хочет — надо вернуть мотивацию",
+    mean:"Вы слушаете, вместе ищете решение, стимулируете. Хороши там, где человеку нужно вернуть мотивацию и уверенность.",
+    plus:"Крепкие отношения, безопасная атмосфера, люди охотнее говорят открыто.",
+    minus:"По новым для сотрудника задачам пропадает ясность: не все понимают, что конкретно от них требуется.",
+    tips:["В новых задачах проговаривать результат и критерий готовности прямо.",
+          "Иногда нужен короткий структурированный инструктаж, а не только обсуждение."]},
+ D:{key:"D", name:"Делегирующий", short:"Мало инструкций и мало стимулирования",
+    when:"Умеет, хочет и может сам — не мешать",
+    mean:"Вы передаёте задачу и ответственность, вмешиваетесь по запросу. Экономит ваше время.",
+    plus:"Свобода для самостоятельных сотрудников, вы не становитесь узким местом.",
+    minus:"Если делегировали тому, кто ещё не умеет, вы узнаёте о проблеме уже после срока.",
+    tips:["Перед делегированием проверять готовность по конкретной задаче.",
+          "Согласовывать контрольную точку заранее, а не ждать отчёта по факту."]}
+};
+const ORDER=["I","N","M","D"];   // A,B,В,Г
+
+let idx=0; const answers=new Array(QUESTIONS.length).fill(null);
+const $=id=>document.getElementById(id);
+function show(sec){ ["intro","quiz","result"].forEach(s=>$(s).classList.add("hidden")); $(sec).classList.remove("hidden"); window.scrollTo(0,0); }
+
+function renderQ(){
+  const item=QUESTIONS[idx];
+  $("qtag").textContent="Ситуация "+(idx+1);
+  $("qtext").textContent=item.q;
+  $("qnum").textContent=(idx+1)+" / "+QUESTIONS.length;
+  $("fill").style.width=(idx/QUESTIONS.length*100)+"%";
+  const box=$("opts"); box.innerHTML="";
+  const letters=["А","Б","В","Г"];
+  item.a.forEach((txt,i)=>{
+    const b=document.createElement("button");
+    b.className="opt"+(answers[idx]===i?" sel":"");
+    b.textContent=letters[i]+".  "+txt;
+    b.onclick=()=>{ answers[idx]=i; renderQ(); $("nextBtn").disabled=false; };
+    box.appendChild(b);
+  });
+  $("backBtn").style.visibility = idx===0 ? "hidden":"visible";
+  $("nextBtn").disabled = answers[idx]===null;
+  $("nextBtn").textContent = idx===QUESTIONS.length-1 ? "Показать результат":"Далее";
+}
+
+function finish(){
+  const count={I:0,N:0,M:0,D:0};
+  let match=0;
+  answers.forEach((sel,i)=>{ if(sel!==null){ count[ORDER[sel]]++; if(sel===QUESTIONS[i].best) match++; } });
+  const total=QUESTIONS.length;
+  let top=ORDER[0]; ORDER.forEach(k=>{ if(count[k]>count[top]) top=k; });
+  const maxc=Math.max(...ORDER.map(k=>count[k]));
+  const tops=ORDER.filter(k=>count[k]===maxc);
+  const spread=maxc-Math.min(...ORDER.map(k=>count[k]));
+
+  const st=STYLES[top];
+  $("rStyle").textContent = tops.length>1 ? "Смешанный профиль" : st.name+" стиль";
+  $("rShort").textContent = tops.length>1
+     ? "Нет одного выраженного стиля: стили "+tops.map(k=>STYLES[k].name.toLowerCase()).join(", ")+" звучат одинаково часто."
+     : st.short;
+
+  const bars=$("bars"); bars.innerHTML="";
+  ORDER.forEach(k=>{
+    const pc=Math.round(count[k]/total*100);
+    const row=document.createElement("div");
+    row.className="brow"+(k===top?" top":"");
+    row.innerHTML='<div class="nm">'+STYLES[k].name+'</div><div class="tr"><div class="fl" data-w="'+pc+'"></div></div><div class="pc">'+count[k]+'</div>';
+    bars.appendChild(row);
+  });
+  $("spread").textContent = spread<=1
+    ? "Профиль ровный, без выраженного пика — стиль скорее выбирается по ситуации, чем по привычке."
+    : "Есть выраженный перекос к одному стилю: в похожих ситуациях вы действуете похоже.";
+
+  // ---- analytics: match ----
+  const matchpct=Math.round(match/total*100);
+  $("gMatch").textContent=match+"/"+total;
+  $("fitpct").textContent=matchpct+"%";
+  $("fitfill").style.width=matchpct+"%";
+  let mnote;
+  if(matchpct>=75) mnote="Интуиция почти всегда попадает в ситуацию: вы интуитивно подбираете стиль под сотрудника. Задача — удерживать это под давлением времени.";
+  else if(matchpct>=50) mnote="Примерно в половине ситуаций выбор совпадает с тем, что просит ситуация. Остальное — точки роста: там привычный стиль подменяет подходящий.";
+  else if(matchpct>=25) mnote="Часто включается привычный стиль вместо подходящего под ситуацию. Это нормально для привычки — и ровно то, что тренируется.";
+  else mnote="В большинстве ситуаций привычный стиль расходится с тем, что просит задача. Хорошая новость: это навык подбора, а не черта характера — он развивается.";
+  $("matchNote").textContent=mnote;
+
+  // ---- analytics: flexibility ----
+  const present=ORDER.filter(k=>count[k]>=1);
+  const strong=ORDER.filter(k=>count[k]>=2);
+  const missing=ORDER.filter(k=>count[k]===0);
+  $("gFlex").textContent=present.length+"/4";
+  const chips=$("chips"); chips.innerHTML="";
+  ORDER.forEach(k=>{
+    const c=document.createElement("span");
+    const used=count[k];
+    c.className="chip"+(used===0?" miss":"");
+    c.textContent=STYLES[k].name+(used===0?" — нет":(used>=2?" ("+used+")":" ("+used+", редко)"));
+    chips.appendChild(c);
+  });
+  let fnote;
+  if(present.length===4) fnote="Все четыре стиля появляются в ваших ответах — арсенал широкий. Дальше вопрос не «добавить стиль», а точнее попадать им в ситуацию.";
+  else if(present.length===3) fnote="Три стиля из четырёх в ходу. Стиль "+missing.map(k=>STYLES[k].name.toLowerCase()).join(", ")+" почти не используется — стоит проверить, не упускаете ли вы ситуации, где он нужен.";
+  else if(present.length===2) fnote="В арсенале заметно два стиля, остальные почти не применяются. Узкий диапазон — частая причина «у меня на всех один подход».";
+  else fnote="Ответы почти целиком в одном стиле. Это самый ценный сигнал теста: есть три стиля, которые вы пока не используете вовсе, — и ситуации, где они дали бы результат.";
+  $("flexNote").textContent=fnote;
+
+  $("rMean").innerHTML = "<b>"+st.name+".</b> "+st.mean;
+  $("rPlus").textContent = st.plus;
+  $("rMinus").textContent = st.minus;
+  const tips=$("rTips"); tips.innerHTML="";
+  st.tips.forEach(t=>{ const li=document.createElement("li"); li.textContent=t; tips.appendChild(li); });
+
+  show("result");
+  requestAnimationFrame(()=>{ document.querySelectorAll(".brow .fl").forEach(f=>{ f.style.width=f.dataset.w+"%"; }); $("fitfill").style.width=matchpct+"%"; });
+}
+
+$("startBtn").onclick=()=>{ idx=0; answers.fill(null); show("quiz"); renderQ(); };
+$("nextBtn").onclick=()=>{ if(idx<QUESTIONS.length-1){ idx++; renderQ(); } else { finish(); } };
+$("backBtn").onclick=()=>{ if(idx>0){ idx--; renderQ(); } };
+$("restartBtn").onclick=()=>{ show("intro"); };
+</script>
+</body>
+</html>
